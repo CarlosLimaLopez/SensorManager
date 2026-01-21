@@ -1,0 +1,31 @@
+﻿@using SensorManager.Interface.Pages
+
+@code {
+    private MudTheme Theme = new MudTheme()
+        {
+            LayoutProperties = new LayoutProperties()
+            {
+                DefaultBorderRadius = "20px",
+            },
+            PaletteLight = new PaletteLight()
+            {
+                Background = Colors.Shades.White,
+                TableStriped = Colors.Gray.Lighten2,
+                TableLines = Colors.Gray.Lighten3,
+                Primary = Colors.Gray.Darken1,
+            }
+        };
+}
+
+<MudThemeProvider Theme="@Theme" />
+<MudDialogProvider />
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <RedirectToHome />
+    </NotFound>
+</Router>
+

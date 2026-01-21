@@ -1,0 +1,20 @@
+﻿@using SensorManager.Shared.Enums
+@inject IDialogService DialogService
+
+<MudDialog Class="dialog-fixed-height">
+    <DialogContent>
+        <MudForm @ref="AddSensorForm" val>
+            <MudTextField @bind-Value="Tag" Label="Tag" Required="true" RequiredError="Required" Error="@TagHasError" ErrorText="@TagError" />
+            <MudTextField @bind-Value="Description" Label="Description" />
+            <MudSelect @bind-Value="Type" Label="Type" Required="true" RequiredError="Required">
+                @foreach (var value in Enum.GetValues<SensorType>())
+                {
+                    <MudSelectItem Value="value.ToString()">@value.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="InsertSensor" Color="Color.Primary">OK</MudButton>
+    </DialogActions>
+</MudDialog>

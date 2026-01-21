@@ -1,0 +1,58 @@
+﻿@using SensorManager.Interface.DTOs.Response
+
+@inject IDialogService DialogService
+@inject ISnackbar SnackbarService
+
+
+<MudTable T="SensorResponse"
+          ServerData="ServerReload"
+          Dense="true"
+          Bordered="true"
+          Striped="true"
+          Class="overflow-hidden"
+          @ref="Table">
+
+    <ToolBarContent> 
+        <MudText Typo="Typo.h6">SENSOR MANAGER</MudText> 
+        <MudSpacer />
+        <MudIconButton Icon="@Icons.Material.Filled.Add"
+                       Color="Color.Primary"
+                       OnClick="OpenAddSensorDialog"
+                       aria-label="Agregar sensor" />
+        <MudTextField T="string" 
+            ValueChanged="@(s=>OnSearch(s))" 
+            Placeholder="Search by tag" 
+            Adornment="Adornment.Start" 
+            AdornmentIcon="@Icons.Material.Filled.Search" 
+            IconSize="Size.Medium" 
+            Class="mt-0">
+        </MudTextField> 
+    </ToolBarContent>
+
+    <HeaderContent>
+        <MudTh>Id</MudTh>
+        <MudTh>Tag</MudTh>
+        <MudTh>Description</MudTh>
+        <MudTh>Type</MudTh>
+        <MudTh>Properties</MudTh>
+    </HeaderContent>
+
+    <RowTemplate Context="context">
+        <MudTd>@context.Id</MudTd>
+        <MudTd>@context.Tag</MudTd>
+        <MudTd>@context.Description</MudTd>
+        <MudTd>@context.Type</MudTd>
+        <MudTd>
+            @string.Join(", ", context.Properties.Select(p => p.Tag))
+        </MudTd>
+    </RowTemplate>
+
+    <PagerContent>
+        <MudTablePager , quiero añadir a la toolbar un boton que hab
+                       PageSizeOptions="new int[] { 10, 25, 50, 100, int.MaxValue }"
+                       RowsPerPageString="Rows per page:"
+                       InfoFormat="{first_item}-{last_item} of {all_items}"
+                       HorizontalAlignment="HorizontalAlignment.Right"
+                       />
+    </PagerContent>
+</MudTable>
